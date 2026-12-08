@@ -572,6 +572,8 @@ int main()
 
 </details>
 
+---
+
 ### Метод Крамера (`2 × 2`)
 
 <details>
@@ -605,6 +607,8 @@ int main()
 <img width="634" height="195" alt="Снимок экрана 2026-12-08 193242" src="https://github.com/user-attachments/assets/bee70d5a-f4be-4ace-a35e-6e56d8b06cb5" />
 
 </details>
+
+---
 
 ### Метод Крамера (`3 × 3`)
 
