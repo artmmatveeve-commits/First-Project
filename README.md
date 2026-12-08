@@ -219,3 +219,35 @@ void GaussMethod(int n) {
 ```
 
 > Далее переставляем строки с помощью функции swap, а также проверяем на вырожденность с помощью условного оператора if:
+```cpp
+void GaussMethod(int n) {
+
+    vector<vector<double>> a(n, vector<double>(n + 1));
+
+    cout << "\nВведите коэффициенты матрицы и свободные члены построчно:\n";
+    
+    for (int i = 0; i < n; i++) {
+        cout << "Уравнение " << i + 1 << ": ";
+        for (int j = 0; j <= n; j++) {
+            cin >> a[i][j];
+        }
+    }
+
+    for (int i = 0; i < n; i++) {
+        int maxRow = i;
+        for (int k = i + 1; k < n; k++) {
+            if (abs(a[k][i]) > abs(a[maxRow][i])) {
+                maxRow = k;
+            }
+        }
+
+        swap(a[i], a[maxRow]);
+
+        if (abs(a[i][i]) < 1e-9) {
+            cout << "\nСистема не имеет единственного решения (определитель равен 0).\n";
+            return;
+        }
+
+    }
+}
+```
