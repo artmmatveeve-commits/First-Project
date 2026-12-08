@@ -194,3 +194,26 @@ void GaussMethod(int n)
 ```
 
 >Далее я реализую первый ход метода Гаусса с помощью все того же вложенного цикла for. Выглядит это все так:
+
+```cpp
+void GaussMethod(int n) {
+
+    vector<vector<double>> a(n, vector<double>(n + 1));
+
+    cout << "\nВведите коэффициенты матрицы и свободные члены построчно:\n";
+    
+    for (int i = 0; i < n; i++) {
+        cout << "Уравнение " << i + 1 << ": ";
+        for (int j = 0; j <= n; j++) {
+            cin >> a[i][j];
+        }
+    }
+
+    for (int i = 0; i < n; i++) {
+        int maxRow = i;
+        for (int k = i + 1; k < n; k++) {
+            if (abs(a[k][i]) > abs(a[maxRow][i])) {
+                maxRow = k;
+            }
+        }
+```
