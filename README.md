@@ -401,3 +401,86 @@ void checkDegenerateSystem(std::vector<std::vector<double>> a, int n) {
     }
 }
 ```
+
+> Далее считаем ранги по ненулевым строкам и выводим вывод, основанный на теореме Кронекера — Капелли:
+```cpp
+for (int i = 0; i < n; i++) {
+        bool nonZeroA = false;
+        for (int j = 0; j < n; j++) {
+            if (std::abs(a[i][j]) >= EPS) {
+                nonZeroA = true;
+                break;
+            }
+        }
+        if (nonZeroA) rankA++;
+
+        // Если в левой части есть ненулевые элементы ИЛИ свободный член не равен нулю
+        if (nonZeroA || std::abs(a[i][n]) >= EPS) {
+            rankAB++;
+        }
+    }
+
+    if (rankA < rankAB) {
+        std::cout << "Система несовместна (не имеет решений вовсе)!\n";
+    }
+    else {
+        std::cout << "Система имеет бесконечное количество решений!\n";
+    }
+```
+
+> Собрав все в воедино я получил функцию типа void, которая принимает расширенную матрицу, а так же количество столбцов, увеличенное на 1. Данная функция потребуется мне, как я писал выше, чтобы мои функции с методом Крамера работали полноценно, либо выводили решение, либо писал сообщение о бесконечном количество решений или же об отсутствие этих решений вовсе. Так вся функция выглядит целиком:
+
+## Исходный код функции void checkDegenerateSystem():
+```cpp
+void checkDegenerateSystem(std::vector<std::vector<double>> a, int n) {
+	int rankA = 0;  // Ранг основной матрицы
+	int rankAB = 0; // Ранг расширенной матрицы
+
+	int row = 0;
+	for (int col = 0; col < n && row < n; col++) {
+		int maxRow = row;
+		for (int k = row + 1; k < n; k++) {
+			if (std::abs(a[k][col]) > std::abs(a[maxRow][col])) {
+				maxRow = k;
+			}
+		}
+
+		if (std::abs(a[maxRow][col]) < EPS) {
+			continue;
+		}
+
+		std::swap(a[row], a[maxRow]);
+
+		for (int k = row + 1; k < n; k++) {
+			double factor = a[k][col] / a[row][col];
+			for (int j = col; j <= n; j++) {
+				a[k][j] -= factor * a[row][j];
+			}
+		}
+		row++;
+	}
+
+	for (int i = 0; i < n; i++) {
+		bool nonZeroA = false;
+		for (int j = 0; j < n; j++) {
+			if (std::abs(a[i][j]) >= EPS) {
+				nonZeroA = true;
+				break;
+			}
+		}
+		if (nonZeroA) rankA++;
+
+		if (nonZeroA || std::abs(a[i][n]) >= EPS) {
+			rankAB++;
+		}
+	}
+
+	if (rankA < rankAB) {
+		std::cout << "Система несовместна (не имеет решений вовсе)!\n";
+	}
+	else {
+		std::cout << "Система имеет бесконечное количество решений!\n";
+	}
+}
+
+```
