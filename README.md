@@ -174,3 +174,21 @@ void GaussMethod(int n)
     vector<vector<double>> a(n, vector<double>(n + 1));
 }
 ```
+
+> Далее я прошу у пользователя ввести саму систему, используя вложенный цикл for. Выглядит это вот так вот:
+
+```cpp
+void GaussMethod(int n) 
+
+    vector<vector<double>> a(n, vector<double>(n + 1));
+
+    cout << "\nВведите коэффициенты матрицы и свободные члены построчно:\n";
+    
+    for (int i = 0; i < n; i++) {
+        cout << "Уравнение " << i + 1 << ": ";
+        for (int j = 0; j <= n; j++) {
+            cin >> a[i][j];
+        }
+    }
+}
+```
