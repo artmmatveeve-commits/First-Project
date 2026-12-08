@@ -571,3 +571,38 @@ int main()
 <img width="685" height="54" alt="Снимок экрана 2026-12-08 191952" src="https://github.com/user-attachments/assets/8eb853c6-5ec5-404b-abb5-539100faa8f1" />
 
 </details>
+
+### Метод Крамера (`2 × 2`)
+
+<details>
+<summary><b>Тест 2:</b> Система 2×2 — единственное решение — ✅</summary>
+<br>
+
+* **Уравнения:** `2x₁ + 3x₂ = 8`, `5x₁ - x₂ = 3`
+* **Ответ:** `x1 = 1.0000`, `x2 = 2.0000`
+
+<img width="635" height="236" alt="Снимок экрана 2026-12-08 192728" src="https://github.com/user-attachments/assets/32948981-6fbf-496d-8554-fbddab240df3" />
+
+</details>
+
+<details>
+<summary><b>Тест 3:</b> Система 2×2 — бесконечно много решений — ✅</summary>
+<br>
+
+* **Уравнения:** `x₁ + 2x₂ = 5`, `2x₁ + 4x₂ = 10`
+
+<img width="655" height="196" alt="Снимок экрана 2026-12-08 193120" src="https://github.com/user-attachments/assets/1277bcab-8a59-4fdf-8256-3d0c58f7abb8" />
+
+
+</details>
+
+<details>
+<summary><b>Тест 4:</b> Система 2×2 — нет решений — ✅</summary>
+<br>
+
+* **Уравнения:** `x₁ + 2x₂ = 5`, `2x₁ + 4x₂ = 11`
+
+<img width="634" height="195" alt="Снимок экрана 2026-12-08 193242" src="https://github.com/user-attachments/assets/bee70d5a-f4be-4ace-a35e-6e56d8b06cb5" />
+
+</details>
+
