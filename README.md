@@ -606,3 +606,70 @@ int main()
 
 </details>
 
+### Метод Крамера (`3 × 3`)
+
+<details>
+<summary><b>Тест 5:</b> Система 3×3 — единственное решение — ✅</summary>
+<br>
+
+* **Ввод:** `2 1 -1 8` | `-3 -1 2 -11` | `-2 1 2 -3`
+* **Ответ:** `x1 = 2.0000`, `x2 = 3.0000`, `x3 = -1.0000`
+
+<img width="639" height="402" alt="Снимок экрана 2026-12-08 193637" src="https://github.com/user-attachments/assets/1a8100ba-bb47-42a5-8f6c-53d600543f86" />
+
+</details>
+
+<details>
+<summary><b>Тест 6:</b> Система 3×3 — бесконечно много решений — ✅</summary>
+<br>
+
+* **Ввод:** `1 2 3 6` | `2 4 6 12` | `3 6 9 18`
+
+<img width="647" height="326" alt="Снимок экрана 2026-12-08 193810" src="https://github.com/user-attachments/assets/33dd2adc-9367-4661-b10e-ebbd95a2b2a0" />
+
+</details>
+
+<details>
+<summary><b>Тест 7:</b> Система 3×3 — нет решений — ✅</summary>
+<br>
+
+* **Ввод:** `1 1 1 2` | `1 1 1 5` | `2 3 4 10`
+
+<img width="631" height="335" alt="Снимок экрана 2026-12-08 193927" src="https://github.com/user-attachments/assets/ed415373-dafe-4ebe-813c-c7f3adfa8326" />
+
+</details>
+
+---
+
+### Метод Гаусса (`n ≥ 4`)
+
+<details>
+<summary><b>Тест 8:</b> Система 4×4 — единственное решение (перестановка строк) — ✅</summary>
+<br>
+
+* **Ввод:** `0 2 1 -1 1` | `3 -1 2 1 10` | `1 1 -1 2 6` | `2 3 1 -1 7`
+* **Ответ:** `x[1] = 2.0000`, `x[2] = 1.0000`, `x[3] = 1.0000`, `x[4] = 2.0000`
+
+<img width="199" height="611" alt="Снимок экрана 2026-12-08 194128" src="https://github.com/user-attachments/assets/bd650bf1-57ba-4397-93c2-dca4c15d2680" />
+
+</details>
+
+<details>
+<summary><b>Тест 9:</b> Система 4×4 — бесконечно много решений — ✅</summary>
+<br>
+
+* **Ввод:** `1 1 1 1 4` | `2 2 2 2 8` | `1 -1 1 -1 0` | `3 1 3 1 8`
+
+<img width="688" height="560" alt="Снимок экрана 2026-12-08 194341" src="https://github.com/user-attachments/assets/30dcda53-1d87-4531-a5d9-d6dac7bf9a20" />
+
+</details>
+
+<details>
+<summary><b>Тест 10:</b> Система 4×4 — нет решений — ✅</summary>
+<br>
+
+* **Ввод:** `1 2 3 4 10` | `2 4 6 8 25` | `1 0 1 0 2` | `0 1 0 1 3`
+
+<img width="695" height="561" alt="Снимок экрана 2026-12-08 194514" src="https://github.com/user-attachments/assets/37ba2741-f33c-453c-9c53-7a5088db3283" />
+
+</details>
