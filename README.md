@@ -339,3 +339,30 @@ void GaussMethod(int n) {
 ```
 
 > Что бы мой код корректно работал, осталось добавить функцию метода Гаусса в main:
+```cpp
+int main()
+{
+	setlocale(LC_ALL, "Rus");
+
+	int n;
+	std::cout << "Введите количество переменных в системе уравнений: ";
+	std::cin >> n;
+
+	switch (n)
+	{
+	case 2:
+		system2X2();
+		break;
+	case 3:
+		system3X3();
+		break;
+	case 4:
+		GaussMethod(n);
+	default:
+		std::cout << "Вы ввели некорректное количество неизвестных переменных!\n";
+		break;
+	}
+
+	return 0;
+}
+```
