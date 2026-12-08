@@ -485,3 +485,33 @@ void checkDegenerateSystem(std::vector<std::vector<double>> a, int n) {
 }
 
 ```
+
+> Как интегрировать данную функцию в функции метода Крамера? Все просто. Когда будет проходить проверка на определитель матрицы, если он будет равен нулю, то будет вызываться функция checkDegenerateSystem(), а если нет, то будет выполняться остальная часть кода. Вот как я это сделал в функциях system2X2() и system3X3():
+
+## Для функции system2X2():
+```cpp
+if (std::abs(detA) < EPS)
+    {
+        // Передаем матрицу в функцию проверки
+        std::vector<std::vector<double>> vec(ROWS, std::vector<double>(COLS));
+        for (int i = 0; i < ROWS; i++)
+            for (int j = 0; j < COLS; j++)
+                vec[i][j] = matrix2x2[i][j];
+
+        checkDegenerateSystem(vec, ROWS);
+    }
+```
+
+## Для функции system3X3():
+```cpp
+if (std::abs(detA) < EPS)
+    {
+        // Передаем матрицу в функцию проверки
+        std::vector<std::vector<double>> vec(ROWS, std::vector<double>(COLS));
+        for (int i = 0; i < ROWS; i++)
+            for (int j = 0; j < COLS; j++)
+                vec[i][j] = matrix3x2[i][j];
+
+        checkDegenerateSystem(vec, ROWS);
+    }
+```
