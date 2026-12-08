@@ -265,4 +265,19 @@ for (int k = i + 1; k < n; k++) {
 
 > Далее у нас идет обратных ход метода Гаусса и наконец вывод ответа на экран!
 
+```cpp
+    vector<double> x(n);
+    for (int i = n - 1; i >= 0; i--) {
+        x[i] = a[i][n];
+        for (int j = i + 1; j < n; j++) {
+            x[i] -= a[i][j] * x[j];
+        }
+        x[i] /= a[i][i];
+    }
 
+    cout << "\nРешение системы:\n";
+    cout << fixed << setprecision(4);
+    for (int i = 0; i < n; i++) {
+        cout << "x[" << i + 1 << "] = " << x[i] << endl;
+    }
+```
