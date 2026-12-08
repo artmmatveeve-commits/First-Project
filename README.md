@@ -282,4 +282,58 @@ for (int k = i + 1; k < n; k++) {
     }
 ```
 
-> Ну что же, я написал функцию метода Гаусса, самое время ее показать целиком. 
+> Ну что же, я написал функцию метода Гаусса, самое время ее показать целиком.
+
+```cpp
+void GaussMethod(int n) {
+
+	vector<vector<double>> a(n, vector<double>(n + 1));
+
+	cout << "\nВведите коэффициенты матрицы и свободные члены построчно:\n";
+
+	for (int i = 0; i < n; i++) {
+		cout << "Уравнение " << i + 1 << ": ";
+		for (int j = 0; j <= n; j++) {
+			cin >> a[i][j];
+		}
+	}
+
+	for (int i = 0; i < n; i++) {
+		int maxRow = i;
+		for (int k = i + 1; k < n; k++) {
+			if (abs(a[k][i]) > abs(a[maxRow][i])) {
+				maxRow = k;
+			}
+		}
+
+		swap(a[i], a[maxRow]);
+
+		if (abs(a[i][i]) < 1e-9) {
+			cout << "\nСистема не имеет единственного решения (определитель равен 0).\n";
+			return;
+		}
+
+		for (int k = i + 1; k < n; k++) {
+			double factor = a[k][i] / a[i][i];
+			for (int j = i; j <= n; j++) {
+				a[k][j] -= factor * a[i][j];
+			}
+		}
+	}
+
+	vector<double> x(n);
+	for (int i = n - 1; i >= 0; i--) {
+		x[i] = a[i][n];
+		for (int j = i + 1; j < n; j++) {
+			x[i] -= a[i][j] * x[j];
+		}
+		x[i] /= a[i][i];
+	}
+
+	cout << "\nРешение системы:\n";
+	cout << fixed << setprecision(4);
+	for (int i = 0; i < n; i++) {
+		cout << "x[" << i + 1 << "] = " << x[i] << endl;
+	}
+}
+```
