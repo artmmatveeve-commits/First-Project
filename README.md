@@ -384,4 +384,20 @@ void checkDegenerateSystem(std::vector<std::vector<double>> a, int n) {
                 maxRow = k;
             }
         }
+
+        if (std::abs(a[maxRow][col]) < EPS) {
+            continue;
+        }
+
+        std::swap(a[row], a[maxRow]);
+
+        for (int k = row + 1; k < n; k++) {
+            double factor = a[k][col] / a[row][col];
+            for (int j = col; j <= n; j++) {
+                a[k][j] -= factor * a[row][j];
+            }
+        }
+        row++;
+    }
+}
 ```
