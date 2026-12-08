@@ -492,7 +492,6 @@ void checkDegenerateSystem(std::vector<std::vector<double>> a, int n) {
 ```cpp
 if (std::abs(detA) < EPS)
     {
-        // Передаем матрицу в функцию проверки
         std::vector<std::vector<double>> vec(ROWS, std::vector<double>(COLS));
         for (int i = 0; i < ROWS; i++)
             for (int j = 0; j < COLS; j++)
@@ -506,7 +505,6 @@ if (std::abs(detA) < EPS)
 ```cpp
 if (std::abs(detA) < EPS)
     {
-        // Передаем матрицу в функцию проверки
         std::vector<std::vector<double>> vec(ROWS, std::vector<double>(COLS));
         for (int i = 0; i < ROWS; i++)
             for (int j = 0; j < COLS; j++)
